@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Members - Área de Membros com Visual de Streaming</title>
+    <meta name="description" content="Invista uma vez, lucre sempre com a Flow Members. Crie sua área exclusiva com visual de streaming, gamificação e checkout próprio.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #9d4edd;
+            --secondary-color: #1a1a2e;
+            --accent-color: #240046;
+            --gradient-primary: linear-gradient(135deg, #9d4edd 0%, #c77dff 100%);
+            --gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #240046 100%);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b7c3;
+            --bg-dark: #0f0f23;
+            --bg-card: #1a1a2e;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: var(--gradient-primary);
+        }
+        
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-tech {
+            background: var(--bg-card);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-bg {
+            background: 
+                radial-gradient(ellipse at center, rgba(157, 78, 221, 0.15) 0%, transparent 70%),
+                linear-gradient(rgba(15, 15, 35, 0.7), rgba(15, 15, 35, 0.8)),
+                url('8kyq1j6ht6.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(157, 78, 221, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+        }
+        
+        .video-container {
+            position: relative;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(157, 78, 221, 0.9);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-button:hover {
+            background: var(--primary-color);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #25d366;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+        
+        .demo-container {
+            position: relative;
+            filter: drop-shadow(0 20px 40px rgba(157, 78, 221, 0.3));
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .demo-container {
+                margin-top: 3rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+        
+        .video-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .video-modal-content {
+            position: relative;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 800px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .video-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .video-close:hover {
+            color: var(--primary-color);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(157, 78, 221, 0.4),
+                0 0 60px rgba(157, 78, 221, 0.2),
+                0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon {
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-card.popular {
+                transform: none;
+            }
+            
+            h1 {
+                line-height: 1.3;
+            }
+            
+            .hero-bg {
+                padding-top: 7rem !important;
+                padding-bottom: 3rem !important;
+                min-height: auto !important;
+            }
+            
+            section {
+                padding-top: 4rem !important;
+                padding-bottom: 4rem !important;
+            }
+            
+            section + section {
+                padding-top: 4rem !important;
+            }
+            
+            .text-center.mb-16 {
+                margin-bottom: 2.5rem !important;
+            }
+            
+            .max-w-6xl {
+                width: 100% !important;
+            }
+            
+            .grid {
+                gap: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-gray-900/80 backdrop-blur-lg z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold gradient-text">Flow Members</div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#benefits" class="text-gray-300 hover:text-white transition-colors">Benefícios</a>
+                <a href="#features" class="text-gray-300 hover:text-white transition-colors">Recursos</a>
+                <a href="#pricing" class="text-gray-300 hover:text-white transition-colors">Preços</a>
+                <a href="#faq" class="text-gray-300 hover:text-white transition-colors">FAQ</a>
+            </nav>
+            <button class="btn-primary px-6 py-2 rounded-lg text-white font-semibold">
+                Comprar Agora
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-24 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto text-center">
+                <div class="fade-in">
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        Invista uma vez,<br>
+                        <span class="gradient-text">lucre sempre</span> com a<br>
+                        Flow Members
+                    </h1>
+                    <p class="text-sm sm:text-xl md:text-2xl text-gray-300 mb-6 max-w-4xl mx-auto">
+                        Crie sua área exclusiva com visual de streaming, gamificação, comunidade integrada e checkout transparente próprio, sem mensalidades.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+                        <button class="btn-primary px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-white font-semibold text-base sm:text-lg">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Comprar Agora
+                        </button>
+                        <button class="btn-secondary px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-white font-semibold text-base sm:text-lg" onclick="openVideoModal()">
+                            <i class="fas fa-play mr-2"></i>
+                            Assistir Demonstração
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Demo Image -->
+                <div class="fade-in max-w-4xl mx-auto">
+                    <div class="demo-container">
+                        <img 
+                            src="gg0xls68a9.webp" 
+                            alt="Flow Members - Área de Membros Estilo Netflix"
+                            class="w-full h-auto rounded-2xl shadow-2xl"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Por que mais de <span class="gradient-text">1.000 infoprodutores</span><br>
+                    já escolheram Flow Members?
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Transforme sua área de membros em uma máquina de vendas com recursos profissionais
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="card-tech rounded-2xl p-8 fade-in text-center">
+                    <div class="feature-icon w-16 h-16 mx-auto flex items-center justify-center">
+                        <i class="fas fa-crown text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Maior Liberdade e Controle</h3>
+                    <p class="text-gray-300">
+                        Total controle sobre sua plataforma, sem depender de terceiros ou pagar mensalidades intermináveis.
+                    </p>
+                </div>
+                
+                <div class="card-tech rounded-2xl p-8 fade-in text-center">
+                    <div class="feature-icon w-16 h-16 mx-auto flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Proteção Premium</h3>
+                    <p class="text-gray-300">
+                        Proteção avançada contra pirataria e download não autorizado do seu conteúdo.
+                    </p>
+                </div>
+                
+                <div class="card-tech rounded-2xl p-8 fade-in text-center">
+                    <div class="feature-icon w-16 h-16 mx-auto flex items-center justify-center">
+                        <i class="fas fa-gamepad text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Gamificação Integrada</h3>
+                    <p class="text-gray-300">
+                        Aumente o engajamento e motivação dos alunos com sistema de gamificação completo.
+                    </p>
+                </div>
+                
+                <div class="card-tech rounded-2xl p-8 fade-in text-center">
+                    <div class="feature-icon w-16 h-16 mx-auto flex items-center justify-center">
+                        <i class="fas fa-credit-card text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Checkout Próprio 0% Taxas</h3>
+                    <p class="text-gray-300">
+                        Integração com Mercado Pago, Stripe, Pagar.me e outros, sem taxas adicionais.
+                    </p>
+                </div>
+                
+                <div class="card-tech rounded-2xl p-8 fade-in text-center">
+                    <div class="feature-icon w-16 h-16 mx-auto flex items-center justify-center">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Comunidade Integrada</h3>
+                    <p class="text-gray-300">
+                        Crie uma comunidade engajada dentro da sua própria plataforma.
+                    </p>
+                </div>
+                
+                <div class="card-tech rounded-2xl p-8 fade-in text-center">
+                    <div class="feature-icon w-16 h-16 mx-auto flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Aplicativo PWA</h3>
+                    <p class="text-gray-300">
+                        Experiência mobile otimizada como Instagram e YouTube, sem pesar no celular.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Recursos <span class="gradient-text">Exclusivos</span> para<br>
+                    Alavancar seu Negócio
+                </h2>
+            </div>
+            
+            <div class="max-w-6xl mx-auto space-y-16 sm:space-y-20">
+                <!-- Feature 1 -->
+                <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-6">Visual Estilo Netflix</h3>
+                        <p class="text-xl text-gray-300 mb-6">
+                            Plataforma com visual profissional de streaming, pronta para importar no WordPress. 
+                            Design responsivo e totalmente personalizável para refletir sua marca.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Template 100% editável no WordPress
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Design responsivo automático
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Personalização completa de cores e layout
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-tech rounded-2xl overflow-hidden">
+                        <img 
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7du9xlQEn3R737jFedLNCdevixjAJgHTj1A&s" 
+                            alt="Interface estilo Netflix"
+                            class="w-full h-80 object-cover"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+                    <div class="order-2 md:order-1 card-tech rounded-2xl overflow-hidden">
+                        <img 
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnNzC-5PD6vRCHGhQqWf3NHwlreZKM8W6Qug&s" 
+                            alt="Sistema de gamificação"
+                            class="w-full h-80 object-cover"
+                        >
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-3xl font-bold mb-6">Gamificação Completa</h3>
+                        <p class="text-xl text-gray-300 mb-6">
+                            Sistema completo de gamificação com badges, pontuações e recompensas. 
+                            Motive seus alunos a completarem os cursos com experiência envolvente.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Sistema de badges e conquistas
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Progresso visual interativo
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Liberação de conteúdo por pontuação
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-6">Flow Checkout 0% Taxas</h3>
+                        <p class="text-xl text-gray-300 mb-6">
+                            Checkout próprio com integração completa aos principais gateways de pagamento. 
+                            Elimine taxas desnecessárias e tenha controle total sobre suas vendas.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Mercado Pago, Stripe, Pagar.me
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Upsells, downsells e order bumps
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Liberação automática de acesso
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-tech rounded-2xl p-8">
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">💳</div>
+                            <h4 class="text-2xl font-bold mb-4">Checkout Otimizado</h4>
+                            <p class="text-gray-300">Sistema de pagamento próprio com taxas reduzidas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objections Section -->
+    <section id="objections" class="py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Você sente que criar sua área de membros é
+                    <span class="gradient-text">caro e complicado?</span>
+                </h2>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="card-tech rounded-2xl p-8 fade-in">
+                        <div class="text-red-500 text-4xl mb-4">❌</div>
+                        <h3 class="text-2xl font-bold mb-4 text-red-400">Problemas Comuns</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li>• Pagar mensalidades intermináveis</li>
+                            <li>• Ficar refém de plataformas fechadas</li>
+                            <li>• Não ter controle sobre checkout</li>
+                            <li>• Conteúdo pirateado facilmente</li>
+                            <li>• Limitações de personalização</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card-tech rounded-2xl p-8 fade-in">
+                        <div class="text-green-500 text-4xl mb-4">✅</div>
+                        <h3 class="text-2xl font-bold mb-4 text-green-400">Com Flow Members</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li>• Pagamento único, sem mensalidades</li>
+                            <li>• Total controle da sua plataforma</li>
+                            <li>• Checkout próprio com 0% taxas</li>
+                            <li>• Proteção avançada contra pirataria</li>
+                            <li>• Personalização ilimitada</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Escolha o plano ideal para seu <span class="gradient-text">negócio</span>
+                </h2>
+                <p class="text-xl text-gray-300">Pagamento único, sem mensalidades. Invista uma vez e lucre sempre.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Básico -->
+                <div class="card-tech pricing-card rounded-2xl p-8 fade-in">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-4">Flow Checkout</h3>
+                        <div class="text-4xl font-bold mb-2">R$ <span class="gradient-text">227</span></div>
+                        <div class="text-gray-400 mb-6">/vitalício</div>
+                        <p class="text-gray-300 mb-8">Opção focada em Checkout</p>
+                        
+                        <ul class="space-y-3 text-left mb-8">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Checkout de alta conversão
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Integração com gateways principais
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Upsells e downsells
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Suporte premium
+                            </li>
+                        </ul>
+                        
+                        <button class="btn-secondary w-full py-3 rounded-lg font-semibold">
+                            Garantir Meu Acesso!
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Intermediário - POPULAR -->
+                <div class="card-tech pricing-card popular rounded-2xl p-8 fade-in relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="gradient-bg px-6 py-2 rounded-full text-white font-semibold text-sm">
+                            MAIS POPULAR
+                        </span>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-4">Flow Members + Comunidade</h3>
+                        <div class="text-4xl font-bold mb-2">R$ <span class="gradient-text">367</span></div>
+                        <div class="text-gray-400 mb-6">/vitalício</div>
+                        <p class="text-gray-300 mb-8">Área de Membros completa com integrações</p>
+                        
+                        <ul class="space-y-3 text-left mb-8">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Área de Membros completa
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Todos os plugins inclusos
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                +300 modelos de páginas
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Aplicativo PWA
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                CRM com Email Marketing
+                            </li>
+                        </ul>
+                        
+                        <button class="btn-primary w-full py-3 rounded-lg font-semibold">
+                            Garantir Meu Acesso!
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Premium -->
+                <div class="card-tech pricing-card rounded-2xl p-8 fade-in">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-4">Flow Completo + API WhatsApp</h3>
+                        <div class="text-4xl font-bold mb-2">R$ <span class="gradient-text">597</span></div>
+                        <div class="text-gray-400 mb-6">/vitalício</div>
+                        <p class="text-gray-300 mb-8">Solução mais completa com WhatsApp</p>
+                        
+                        <ul class="space-y-3 text-left mb-8">
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Tudo do plano anterior
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Flow Checkout completo
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                1 ano de API WhatsApp
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Plugin de notificações
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i class="fas fa-check text-purple-400 mr-3"></i>
+                                Recuperação de carrinho
+                            </li>
+                        </ul>
+                        
+                        <button class="btn-secondary w-full py-3 rounded-lg font-semibold">
+                            Garantir Meu Acesso!
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Garantia -->
+            <div class="text-center mt-16 fade-in">
+                <div class="card-tech rounded-2xl p-8 max-w-2xl mx-auto">
+                    <div class="text-5xl mb-4">🛡️</div>
+                    <h3 class="text-2xl font-bold mb-4">Garantia Flow Members</h3>
+                    <p class="text-gray-300">
+                        Se, depois de comprar, você achar que não é o que esperava, em até 7 dias, 
+                        eu devolvo todo o seu dinheiro. Sem ressentimentos e sem perguntas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section id="proofs" class="py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    O que dizem nossos <span class="gradient-text">clientes</span>
+                </h2>
+                <p class="text-xl text-gray-300">Mais de 1.000 infoprodutores já escolheram Flow Members</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="card-tech rounded-2xl p-8 fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://via.placeholder.com/50" alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Maria Silva</h4>
+                            <p class="text-gray-400 text-sm">Infoprodutora</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">
+                        "A Flow Members transformou completamente meu negócio. Agora tenho total controle 
+                        sobre minha plataforma e meus alunos estão muito mais engajados!"
+                    </p>
+                    <div class="flex text-yellow-500 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="card-tech rounded-2xl p-8 fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://via.placeholder.com/50" alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">João Santos</h4>
+                            <p class="text-gray-400 text-sm">Educador Digital</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">
+                        "O sistema de gamificação é incrível! Meus alunos completam os cursos 
+                        muito mais rápido e com maior satisfação."
+                    </p>
+                    <div class="flex text-yellow-500 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="card-tech rounded-2xl p-8 fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://via.placeholder.com/50" alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Ana Costa</h4>
+                            <p class="text-gray-400 text-sm">Coach Online</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">
+                        "Economizei milhares em taxas com o checkout próprio. 
+                        O retorno do investimento foi imediato!"
+                    </p>
+                    <div class="flex text-yellow-500 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Perguntas <span class="gradient-text">Frequentes</span>
+                </h2>
+                <p class="text-xl text-gray-300">Tire todas suas dúvidas sobre a Flow Members</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="card-tech rounded-lg fade-in">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-semibold">Preciso ter conhecimentos técnicos para usar a Flow Members?</span>
+                        <i class="fas fa-chevron-down transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 text-gray-300">
+                        Não, a plataforma é projetada para ser fácil de usar, mesmo sem experiência técnica. 
+                        Fornecemos tutoriais passo a passo e suporte completo.
+                    </div>
+                </div>
+                
+                <div class="card-tech rounded-lg fade-in">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-semibold">Tem limite de alunos na plataforma?</span>
+                        <i class="fas fa-chevron-down transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 text-gray-300">
+                        Não, o número de alunos depende apenas do seu servidor de hospedagem. 
+                        Não há limitações impostas pela Flow Members.
+                    </div>
+                </div>
+                
+                <div class="card-tech rounded-lg fade-in">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-semibold">A plataforma é toda em WordPress?</span>
+                        <i class="fas fa-chevron-down transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 text-gray-300">
+                        Sim, desenvolvida 100% com WordPress e Elementor, permitindo personalização completa 
+                        de acordo com sua marca.
+                    </div>
+                </div>
+                
+                <div class="card-tech rounded-lg fade-in">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-semibold">Onde posso hospedar meus vídeos?</span>
+                        <i class="fas fa-chevron-down transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 text-gray-300">
+                        Você escolhe: YouTube, Vimeo, Panda Vídeo, Bunny.Net ou outras plataformas. 
+                        A Flow Members é compatível com as principais opções do mercado.
+                    </div>
+                </div>
+                
+                <div class="card-tech rounded-lg fade-in">
+                    <button class="faq-button w-full text-left p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-semibold">Terei direito a atualizações da plataforma?</span>
+                        <i class="fas fa-chevron-down transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 text-gray-300">
+                        Sim, você terá acesso a todas as atualizações, incluindo novas funcionalidades, 
+                        melhorias e atualizações de plugins.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Pronto para <span class="gradient-text">transformar</span><br>
+                    sua área de membros?
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Junte-se a mais de 1.000 infoprodutores que já escolheram a Flow Members 
+                    e revolucionaram seus negócios digitais.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                    <button class="btn-primary px-8 py-4 rounded-lg text-white font-semibold text-lg">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        Comprar Agora
+                    </button>
+                    <button class="btn-secondary px-8 py-4 rounded-lg text-white font-semibold text-lg" onclick="openVideoModal()">
+                        <i class="fas fa-play mr-2"></i>
+                        Assistir Demonstração
+                    </button>
+                </div>
+                
+                <div class="flex items-center justify-center space-x-6 text-gray-300">
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt text-green-400 mr-2"></i>
+                        <span>Garantia 7 dias</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-infinity text-purple-400 mr-2"></i>
+                        <span>Acesso vitalício</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-headset text-purple-400 mr-2"></i>
+                        <span>Suporte premium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-gray-900 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="text-3xl font-bold gradient-text mb-4">Flow Members</div>
+                <p class="text-gray-400 mb-6">
+                    Invista uma vez, lucre sempre. Sua área de membros com visual de streaming.
+                </p>
+                
+                <div class="text-sm text-gray-500 space-y-2">
+                    <p>
+                        Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook. 
+                        Fazemos todos os esforços para indicar claramente e mostrar todas as provas do produto.
+                    </p>
+                    <p>
+                        PIRATARIA É CRIME. A aquisição da FLOW MEMBERS deve ser feita exclusivamente por meio deste site oficial.
+                    </p>
+                    <p class="mt-4">
+                        Copyright © 2025 - Flow Members - Todos os direitos reservados
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <span class="video-close" onclick="closeVideoModal()">&times;</span>
+            <div class="video-wrapper">
+                <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5511999999999" target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Fade in animation on scroll
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // FAQ toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Video modal functions
+        function openVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoFrame');
+            
+            iframe.src = 'https://www.youtube.com/embed/rQ2oCgOO_Ag?autoplay=1&rel=0';
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoFrame');
+            
+            iframe.src = '';
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target === modal) {
+                closeVideoModal();
+            }
+        }
+        
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize animations
+        window.addEventListener('scroll', handleScrollAnimations);
+        window.addEventListener('load', handleScrollAnimations);
+        
+        // Mobile menu toggle (if needed)
+        function toggleMobileMenu() {
+            // Implementation for mobile menu
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            handleScrollAnimations();
+        });
+    </script>
+</body>
+</html>
